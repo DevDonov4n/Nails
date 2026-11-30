@@ -1,8 +1,11 @@
 # Nails by Samara 💅
 
-<p align="center"><strong>Uma experiência digital de beleza, autocuidado e gestão para um estúdio de unhas.</strong></p>
+<p align="center">
+  <strong>Plataforma digital de agendamentos, relacionamento com clientes e gestão de um estúdio de nail design.</strong>
+</p>
 
 <p align="center">
+  <a href="https://nailsbysamara.vercel.app/">Acessar aplicação</a> ·
   <a href="https://github.com/DevDonov4n/Nails">Repositório</a> ·
   <a href="https://github.com/DevDonov4n/Nails/issues">Reportar problema</a>
 </p>
@@ -11,547 +14,459 @@
 
 ## 📖 Sobre o projeto
 
-**Nails by Samara** é uma aplicação web desenvolvida para apresentar os serviços de um estúdio de unhas, permitir que clientes solicitem agendamentos on-line e oferecer uma área administrativa para gerenciar a operação do negócio.
+**Nails by Samara** é uma aplicação web criada para digitalizar a operação de um estúdio de unhas. O sistema reúne o site institucional, solicitação de agendamentos, contas de clientes, programa de fidelidade e um painel administrativo chamado **Diva**.
 
-O projeto reúne uma vitrine institucional com identidade visual própria, uma experiência de navegação com animações, fluxo de agendamento com validações no servidor, contas de clientes, programa de fidelidade, campanhas promocionais e um painel administrativo chamado **Diva**.
+Além da experiência pública, o projeto possui regras de negócio executadas no servidor para proteger a agenda, calcular valores e descontos, registrar atendimentos e manter os indicadores financeiros consistentes.
 
-A aplicação foi construída com foco em:
+### Objetivos
 
-- **Experiência da cliente:** navegação responsiva, apresentação dos serviços e acesso simplificado ao agendamento.
-- **Organização operacional:** consulta de horários, prevenção de conflitos e controle do ciclo de vida dos agendamentos.
-- **Relacionamento:** conta da cliente, histórico de atendimentos e recompensas de fidelidade.
-- **Gestão:** visão administrativa de agenda, atendimentos, indicadores financeiros, despesas e campanhas.
-- **Integridade dos dados:** validações e regras comerciais aplicadas também no backend, sem depender dos valores enviados pelo navegador.
+- Apresentar o estúdio, seus serviços e canais de contato.
+- Permitir que clientes solicitem horários on-line.
+- Evitar conflitos de agenda por meio de validações no backend.
+- Oferecer conta com histórico de agendamentos e recompensas.
+- Centralizar a gestão de agenda, despesas, resultados e campanhas.
+- Manter regras comerciais e informações financeiras sob controle do servidor.
 
-> O repositório representa um projeto em evolução. Recursos identificados como “em preparação” ainda não devem ser considerados disponíveis para uso em produção.
+## 🌐 Aplicação
 
-## 🌐 Aplicação e páginas
-
-| Página | Rota | Descrição |
-|---|---|---|
-| Página inicial | / | Apresentação do estúdio, serviços, marcas e contato |
-| Agendamento | /agendamento | Solicitação de horário e consulta de disponibilidade |
-| Cadastro | /cadastro | Criação de conta de cliente |
-| Login | /login | Autenticação de cliente |
-| Minha conta | /minha-conta | Histórico, status dos agendamentos e fidelidade |
-| Painel administrativo | /admin | Área restrita de gestão — Diva |
-
-- **Repositório:** https://github.com/DevDonov4n/Nails
+- **Produção:** [nailsbysamara.vercel.app](https://nailsbysamara.vercel.app/)
+- **Código-fonte:** [DevDonov4n/Nails](https://github.com/DevDonov4n/Nails)
 
 ## ✨ Funcionalidades
 
-### 1. Site institucional
+### Site institucional
 
-A página inicial apresenta a marca Nails by Samara e organiza as principais informações do estúdio em seções:
+- Página inicial com identidade visual do estúdio.
+- Apresentação dos serviços e marcas utilizadas.
+- Seções institucionais, navegação e contato.
+- Acesso direto ao WhatsApp.
+- Layout responsivo para desktop e dispositivos móveis.
+- Animações e efeitos de rolagem para enriquecer a experiência.
 
-- Hero com chamada para ação e identidade visual da marca.
-- Sequência visual de imagens relacionada ao universo de nail design.
-- Apresentação dos serviços em componentes interativos.
-- Exibição de marcas de esmaltes e produtos utilizados no estúdio.
-- Seção de contato com acesso direto ao WhatsApp.
-- Navegação global com cabeçalho e rodapé.
-- Layout adaptável a telas desktop e dispositivos móveis.
+### Serviços e valores
 
-### 2. Experiência visual e animações
+O catálogo está centralizado em `src/data/services.ts`. Os valores também são definidos no backend em `src/lib/booking.ts`, que é a fonte efetiva para o cálculo do agendamento.
 
-A interface utiliza componentes dedicados para criar uma navegação mais expressiva:
-
-- Animações de entrada e rolagem com **GSAP**.
-- Integração com **@gsap/react**.
-- Sequências visuais controladas pela rolagem.
-- Componentes de apresentação de serviços e marcas.
-- Estilização com CSS global e CSS Modules.
-
-As animações complementam a navegação: o conteúdo e as ações principais continuam organizados como páginas e componentes da aplicação.
-
-### 3. Serviços e preços
-
-Os serviços disponíveis no código são centralizados em src/data/services.ts e possuem identificadores utilizados pelo fluxo de agendamento.
-
-| Serviço | Identificador | Preço cadastrado |
+| Serviço | Identificador | Valor |
 |---|---|---:|
-| Mão | HAND | R$ 30,00 |
-| Pé | FOOT | R$ 35,00 |
-| Pé + mão | BOTH | R$ 60,00 |
+| Mão | `HAND` | R$ 30,00 |
+| Pé | `FOOT` | R$ 35,00 |
+| Pé + mão | `BOTH` | R$ 60,00 |
 
-Regras comerciais implementadas no backend:
+- Atendimento no salão não possui taxa de deslocamento.
+- Atendimento em domicílio acrescenta **R$ 5,00**.
+- O backend reserva um intervalo de **2 horas** por agendamento.
+- Descontos são aplicados sobre os serviços; a taxa de deslocamento não recebe desconto.
 
-- Os valores são calculados no servidor; o frontend não é a fonte definitiva do preço.
-- A taxa de deslocamento para atendimento em domicílio é de **R$ 5,00**.
-- O mecanismo de agendamento reserva blocos de **2 horas** por atendimento.
-- O valor do deslocamento é separado do valor dos serviços.
-- Descontos promocionais e de fidelidade incidem sobre os serviços, sem reduzir a taxa de deslocamento.
+> Ao alterar o catálogo, mantenha `src/data/services.ts` e `src/lib/booking.ts` sincronizados. A duração textual apresentada no catálogo deve ser revisada junto à regra de reserva de 2 horas do backend.
 
-> Para alterar preços e descrições exibidos no site, revise src/data/services.ts. Revise também src/lib/booking.ts, que contém os valores utilizados pelo backend. Mantenha as duas fontes sincronizadas.
+### Agendamento on-line
 
-### 4. Agendamento on-line
+Na rota `/agendamento`, a cliente pode:
 
-A rota /agendamento permite solicitar um horário sem precisar entrar em contato manualmente para iniciar o processo.
+1. Escolher um serviço.
+2. Definir se o atendimento será no salão ou em domicílio.
+3. Informar seus dados ou utilizar os dados da conta autenticada.
+4. Informar endereço quando escolher atendimento em domicílio.
+5. Selecionar uma data e consultar os horários disponíveis.
+6. Enviar a solicitação para análise da administradora.
 
-O fluxo contempla:
+**Regras aplicadas no servidor:**
 
-1. Seleção do serviço.
-2. Escolha do local: salão ou domicílio.
-3. Preenchimento dos dados da cliente quando não há sessão autenticada.
-4. Informações de endereço para atendimento em domicílio.
-5. Seleção da data e consulta dos horários disponíveis.
-6. Envio da solicitação para o backend.
-7. Registro do agendamento com status inicial **Pendente**.
+- A data precisa existir no calendário e o horário precisa estar no futuro.
+- Os horários seguem o fuso `America/Sao_Paulo`.
+- Expediente: segunda a sexta, das **16h às 20h**; sábados e domingos, das **9h às 18h**.
+- Cada reserva ocupa duas horas.
+- Solicitações pendentes e atendimentos confirmados bloqueiam o mesmo intervalo.
+- A disponibilidade é verificada novamente durante a criação, evitando aceitar um horário que acabou de ser ocupado.
+- Novas solicitações são registradas com status `PENDING`.
 
-Validações e regras de agenda:
+### Cadastro, login e área da cliente
 
-- A data precisa ser válida e o horário precisa estar no futuro.
-- Os horários são interpretados considerando o fuso de São Paulo (America/Sao_Paulo).
-- Expediente configurado no backend:
-  - **Segunda a sexta:** das 16h às 20h.
-  - **Sábados e domingos:** das 9h às 18h.
-- Cada atendimento ocupa um intervalo de duas horas.
-- O sistema consulta conflitos com agendamentos pendentes ou confirmados.
-- O backend verifica novamente a disponibilidade antes de gravar a solicitação, reduzindo o risco de duas clientes ocuparem o mesmo horário.
-- Agendamentos começam como PENDING e aguardam análise administrativa.
+- Cadastro com nome, e-mail, WhatsApp e senha.
+- Login e encerramento de sessão.
+- Sessão mantida por cookie HTTP-only.
+- Área `/minha-conta` com histórico e situação dos agendamentos.
+- Exibição dos valores, descontos, local e data do atendimento.
+- Acompanhamento da evolução e das recompensas de fidelidade.
 
-### 5. Cadastro, autenticação e área da cliente
+As senhas das clientes são armazenadas com hash `scrypt` e salt aleatório. Os tokens de sessão são assinados com HMAC-SHA256. A configuração de sessão utiliza `SESSION_SECRET`.
 
-A aplicação possui fluxo próprio de autenticação para clientes:
+Agendamentos antigos não são associados automaticamente a uma conta apenas pelo número de WhatsApp. A reivindicação de registros históricos depende de uma verificação de titularidade que ainda não está implementada.
 
-- Cadastro de conta com dados pessoais e credenciais.
-- Login e logout.
-- Sessão persistida por cookie HTTP-only.
-- Consulta da sessão autenticada.
-- Área /minha-conta para consultar agendamentos associados à conta.
-- Visualização do status, serviço, local, data, valores e descontos aplicados.
-- Acompanhamento do progresso do programa de fidelidade.
+### Programa de fidelidade
 
-As senhas são armazenadas como hash com **scrypt** e salt aleatório. Os tokens de sessão são assinados com HMAC-SHA256 e possuem validade definida no backend.
+O programa é vinculado à conta da cliente:
 
-**Importante sobre agendamentos antigos:** a aplicação não associa automaticamente registros históricos a uma conta apenas pelo número de WhatsApp. A rota de reivindicação informa que a vinculação depende de uma futura verificação de posse do número, evitando expor dados de outra pessoa.
-
-### 6. Programa de fidelidade
-
-O programa de fidelidade está associado às contas das clientes.
-
-Regra implementada:
-
-- A cada **5 atendimentos concluídos** vinculados à conta, a cliente recebe uma recompensa.
-- A recompensa concede **50% de desconto** no valor dos serviços de um próximo agendamento elegível.
-- O saldo de recompensas disponíveis é controlado no banco.
-- Ao utilizar uma recompensa, o desconto é registrado no agendamento e a quantidade disponível é atualizada.
+- A cada **5 atendimentos concluídos**, a cliente conquista uma recompensa.
+- A recompensa concede **50% de desconto** sobre os serviços em um próximo agendamento elegível.
+- As recompensas disponíveis são armazenadas na conta.
+- Ao utilizar uma recompensa, o desconto fica registrado no agendamento e o saldo é atualizado.
 - Se um agendamento que consumiu uma recompensa for cancelado, a recompensa é devolvida.
-- O painel administrativo permite ativar ou suspender a funcionalidade.
-- A área da cliente e os avisos do site consultam o estado atual do recurso.
+- A funcionalidade pode ser ativada ou suspensa pelo painel administrativo.
 
-A aplicação registra o desconto aplicado em cada agendamento, preservando o histórico financeiro mesmo que a configuração do programa seja alterada posteriormente.
+O desconto é calculado no backend e registrado no histórico do agendamento.
 
-### 7. Eventos e funcionalidades
+### Campanhas e funcionalidades
 
-O painel **Eventos e Funcionalidades** permite administrar recursos da plataforma e campanhas temporárias.
+A seção **Eventos e Funcionalidades**, dentro do painel Diva, permite:
 
-Recursos gerenciáveis:
-
-- **Programa de fidelidade:** ativação ou suspensão.
-- **Descontos promocionais:** ativação ou suspensão.
-- **Indique e Ganhe:** exibido como recurso em preparação; não pode ser ativado nesta versão.
-
-Gestão de eventos:
-
-- Cadastro de campanhas promocionais.
-- Definição de título, descrição, tipo, percentual e período de validade.
-- Listagem de campanhas futuras, em andamento, encerradas ou pausadas.
-- Pausar e reativar eventos cadastrados.
-- Consulta pública do estado da plataforma para exibir avisos e campanhas aplicáveis.
+- Ativar ou suspender o programa de fidelidade.
+- Ativar ou suspender descontos promocionais.
+- Cadastrar campanhas promocionais com título, descrição, percentual e período.
+- Editar campanhas de desconto já cadastradas.
+- Pausar e reativar eventos.
+- Consultar campanhas futuras, vigentes, encerradas ou pausadas.
 
 #### Campanha de inauguração
 
-A migração de eventos inclui uma campanha inicial:
+A campanha inicial cadastrada no projeto possui as seguintes condições:
 
-- **Nome:** Campanha de inauguração.
 - **Desconto:** 10%.
-- **Período:** de 01/12/2026 a 25/12/2026.
-- **Aplicação:** desconto sobre o valor dos serviços em agendamentos elegíveis criados durante a campanha.
-- **Deslocamento:** a taxa de atendimento em domicílio não recebe desconto.
+- **Período:** 01/12/2026 a 25/12/2026.
+- **Aplicação:** agendamentos criados durante o período ativo da campanha.
+- **Base de cálculo:** somente o valor dos serviços.
+- **Deslocamento:** não recebe desconto.
 
-O backend calcula e persiste o desconto no momento da criação do agendamento. A estimativa apresentada na interface não substitui o cálculo do servidor.
+O backend calcula e persiste o desconto no momento da criação do agendamento. Alterações posteriores na campanha não reescrevem o histórico financeiro já registrado.
 
-### 8. Painel administrativo — Diva
+#### Indique e Ganhe
 
-A rota /admin disponibiliza uma área restrita para a administração do estúdio.
+O recurso aparece no painel como **Em preparação**. A proposta é recompensar a cliente que indicar duas novas clientes após a conclusão dos atendimentos, mas o fluxo ainda não está disponível e não pode ser ativado nesta versão.
 
-Seções principais:
+### Painel administrativo — Diva
 
-- **Visão geral:** indicadores e resumo do negócio.
-- **Agendamentos:** consulta de solicitações, filtros e ações administrativas.
-- **Atendimentos e fidelidade:** acompanhamento dos serviços confirmados, conclusão dos atendimentos e histórico de clientes.
-- **Financeiro:** indicadores de receitas, despesas, resultado e meta anual.
-- **Eventos e Funcionalidades:** gerenciamento dos recursos e campanhas da plataforma.
+A rota `/admin` oferece uma área protegida para a gestão do estúdio.
 
-Operações administrativas implementadas:
+**Visão geral e financeiro**
+- Indicadores de agendamentos do dia, semana e mês.
+- Receita de atendimentos concluídos.
+- Despesas, resultado líquido e previsão financeira.
+- Comparativo mensal e gráficos.
+- Meta anual configurável.
+- Histórico de despesas registradas.
 
-- Consultar agendamentos e seus dados.
-- Confirmar ou recusar solicitações pendentes.
-- Verificar conflitos antes de confirmar um horário.
-- Concluir atendimentos confirmados.
-- Exigir a seleção da forma de pagamento ao concluir:
-  - Pix (PIX)
-  - Dinheiro (CASH)
-  - Cartão (CARD)
-  - Outro (OTHER)
-- Registrar despesas com valor, categoria, descrição e data.
-- Consultar gráficos e indicadores do painel.
-- Definir a meta anual.
-- Gerenciar eventos e funcionalidades.
+**Gestão de agendamentos**
+- Listagem e pesquisa de solicitações.
+- Filtros por status.
+- Confirmação ou recusa de solicitações pendentes.
+- Verificação de conflito antes da confirmação.
+- Conclusão de atendimentos confirmados.
+- Seleção obrigatória da forma de pagamento ao concluir: Pix, dinheiro, cartão ou outro.
 
-O acesso administrativo utiliza sessão própria e cookie separado da autenticação das clientes.
+**Despesas**
+- Registro de valor, categoria e justificativa.
+- Categorias disponíveis: material novo, reposição, urgência, manutenção e outros.
+- A justificativa é obrigatória e deve conter entre 5 e 500 caracteres.
 
-## 🧰 Tecnologias utilizadas
+**Eventos e funcionalidades**
+- Administração dos recursos disponíveis.
+- Cadastro, edição, pausa e reativação de campanhas.
+- Controle de período e percentual promocional.
 
-| Tecnologia | Utilização |
+A autenticação administrativa utiliza sessão própria, separada da sessão das clientes, com cookie `nbs_admin_session`.
+
+## 🧰 Tecnologias
+
+| Tecnologia | Uso |
 |---|---|
-| [Next.js 16](https://nextjs.org/) | Framework web, App Router, páginas e Route Handlers |
-| [React 19](https://react.dev/) | Construção de interfaces e componentes |
+| [Next.js 16](https://nextjs.org/) | Framework web, App Router e Route Handlers |
+| [React 19](https://react.dev/) | Interface e componentes |
 | [TypeScript 5](https://www.typescriptlang.org/) | Tipagem estática |
-| [Prisma 6](https://www.prisma.io/) | ORM, schema e acesso aos dados |
-| [Turso](https://turso.tech/) | Banco de dados SQLite distribuído/libSQL em nuvem |
-| [SQLite](https://www.sqlite.org/) | Banco local e base compatível com o schema Prisma |
-| [GSAP](https://gsap.com/) | Animações e interações de rolagem |
-| [@gsap/react](https://www.npmjs.com/package/@gsap/react) | Integração do GSAP com React |
-| [Anime.js](https://animejs.com/) | Biblioteca de animação incluída nas dependências |
-| [Tailwind CSS 4](https://tailwindcss.com/) | Integração de estilos via Turbopack |
-| [ESLint 9](https://eslint.org/) | Análise estática e padronização |
+| [Prisma 6](https://www.prisma.io/) | ORM e modelagem de dados |
+| [Turso / libSQL](https://turso.tech/) | Banco de dados hospedado |
+| [SQLite](https://www.sqlite.org/) | Banco local e provider do schema Prisma |
+| [GSAP](https://gsap.com/) e [@gsap/react](https://www.npmjs.com/package/@gsap/react) | Animações e interações |
+| [Anime.js](https://animejs.com/) | Animações complementares |
+| [Tailwind CSS 4](https://tailwindcss.com/) | Pipeline de estilos integrado ao Turbopack |
+| [ESLint 9](https://eslint.org/) | Análise estática |
 | [Node.js](https://nodejs.org/) | Ambiente de execução |
 
-### Dependências principais
+As versões exatas e os scripts estão definidos em `package.json` e `package-lock.json`.
 
-- next
-- react e react-dom
-- @prisma/client
-- @prisma/adapter-libsql
-- gsap e @gsap/react
-- animejs
+## 🏗️ Organização do projeto
 
-As versões exatas e os scripts disponíveis estão definidos em package.json e package-lock.json.
+A aplicação utiliza o App Router do Next.js. A estrutura principal é:
 
-## 🏗️ Arquitetura e organização
+```text
+Nails/
+├── prisma/
+│   ├── migrations/
+│   ├── schema.prisma
+│   ├── init-turso.sql
+│   ├── loyalty-migration.sql
+│   └── events-features-migration.sql
+├── public/
+├── scripts/
+│   ├── apply-turso.cjs
+│   ├── migrate-customer-accounts.cjs
+│   ├── seed-admin.cjs
+│   ├── seed-demo-bookings.cjs
+│   └── test-prisma-turso.cjs
+├── src/
+│   ├── app/
+│   │   ├── admin/
+│   │   ├── agendamento/
+│   │   ├── api/
+│   │   ├── cadastro/
+│   │   ├── login/
+│   │   └── minha-conta/
+│   ├── components/
+│   │   ├── admin/
+│   │   ├── animations/
+│   │   └── services/
+│   ├── data/
+│   ├── lib/
+│   └── assets/
+├── .env.example
+├── next.config.ts
+├── package.json
+└── README.md
+```
 
-O projeto utiliza o **App Router** do Next.js. As páginas ficam em src/app, os componentes reutilizáveis em src/components, as regras de domínio em src/lib e os modelos de dados em prisma/schema.prisma.
-
-Estrutura principal:
-
-    Nails/
-    ├── prisma/
-    │   ├── migrations/
-    │   ├── schema.prisma
-    │   ├── init-turso.sql
-    │   ├── loyalty-migration.sql
-    │   └── events-features-migration.sql
-    ├── public/
-    ├── scripts/
-    │   ├── apply-turso.cjs
-    │   ├── migrate-customer-accounts.cjs
-    │   ├── seed-admin.cjs
-    │   ├── seed-demo-bookings.cjs
-    │   └── test-prisma-turso.cjs
-    ├── src/
-    │   ├── app/
-    │   │   ├── admin/
-    │   │   ├── agendamento/
-    │   │   ├── api/
-    │   │   │   ├── admin/
-    │   │   │   ├── auth/
-    │   │   │   ├── availability/
-    │   │   │   ├── bookings/
-    │   │   │   ├── customer/
-    │   │   │   └── platform-status/
-    │   │   ├── cadastro/
-    │   │   ├── login/
-    │   │   ├── minha-conta/
-    │   │   ├── globals.css
-    │   │   ├── layout.tsx
-    │   │   └── page.tsx
-    │   ├── components/
-    │   │   ├── admin/
-    │   │   ├── animations/
-    │   │   ├── services/
-    │   │   ├── BrandPolishes.tsx
-    │   │   ├── Header.tsx
-    │   │   ├── Footer.tsx
-    │   │   └── ...
-    │   ├── data/
-    │   │   └── services.ts
-    │   ├── lib/
-    │   │   ├── auth.ts
-    │   │   ├── booking.ts
-    │   │   └── prisma.ts
-    │   └── assets/
-    ├── .env.example
-    ├── next.config.ts
-    ├── package.json
-    └── README.md
-
-### Responsabilidade dos principais módulos
+### Módulos importantes
 
 | Caminho | Responsabilidade |
 |---|---|
-| src/app/page.tsx | Página inicial e composição das seções públicas |
-| src/app/layout.tsx | Layout global, fontes, metadados, cabeçalho e rodapé |
-| src/app/globals.css | Estilos globais e responsividade |
-| src/app/agendamento/page.tsx | Interface de solicitação de agendamento |
-| src/app/admin/page.tsx | Painel administrativo Diva |
-| src/app/minha-conta/ | Área autenticada da cliente |
-| src/components/ | Componentes reutilizáveis da interface |
-| src/components/animations/ | Experiências animadas e sequências visuais |
-| src/components/services/ | Apresentação interativa dos serviços |
-| src/components/admin/ | Gráficos e gerenciamento de eventos/funcionalidades |
-| src/data/services.ts | Catálogo e conteúdo dos serviços |
-| src/lib/booking.ts | Regras de agenda, disponibilidade e cálculo de valores |
-| src/lib/auth.ts | Hash de senha, assinatura e leitura da sessão da cliente |
-| src/lib/prisma.ts | Instância Prisma e conexão com Turso/libSQL |
-| prisma/schema.prisma | Modelos, enums e relacionamentos do banco |
-| scripts/ | Inicialização, migrações auxiliares e dados administrativos/de demonstração |
+| `src/app/page.tsx` | Página inicial |
+| `src/app/agendamento/` | Fluxo de agendamento |
+| `src/app/admin/` | Painel Diva |
+| `src/app/minha-conta/` | Área autenticada da cliente |
+| `src/app/api/` | Endpoints do sistema |
+| `src/components/admin/` | Gráficos e componentes administrativos |
+| `src/components/animations/` | Animações e efeitos visuais |
+| `src/data/services.ts` | Catálogo de serviços exibido no site |
+| `src/lib/booking.ts` | Regras de agenda, disponibilidade e preços |
+| `src/lib/auth.ts` | Autenticação e sessão das clientes |
+| `src/lib/prisma.ts` | Inicialização do Prisma e conexão com o banco |
+| `prisma/schema.prisma` | Modelos, enums e relacionamentos |
+| `scripts/` | Inicialização, migrações auxiliares e seeds |
 
-## 🗃️ Modelo de dados
+## 🗃️ Banco de dados
 
-O schema Prisma define os seguintes modelos principais:
+O schema Prisma define os seguintes modelos:
 
-### User
+- **User:** conta da cliente, credenciais, WhatsApp e recompensas disponíveis.
+- **Booking:** dados do agendamento, serviço, local, período, status, pagamento, valores e descontos.
+- **AdminUser:** credenciais administrativas e meta anual.
+- **Expense:** despesas, categoria, justificativa e data.
+- **PlatformFeature:** estado das funcionalidades da plataforma.
+- **PlatformEvent:** campanhas, percentuais, período de validade e estado.
 
-Armazena a conta da cliente: identificador, nome, e-mail único, WhatsApp, hash da senha, datas de criação/atualização, recompensas disponíveis e relacionamento com agendamentos.
+Os valores monetários são armazenados como inteiros em centavos. Por exemplo, R$ 30,00 é persistido como `3000`.
 
-### Booking
+### Conexão
 
-Representa uma solicitação ou atendimento:
+- Com `TURSO_DATABASE_URL` configurada, a aplicação conecta ao Turso por meio de `@prisma/adapter-libsql`.
+- Nesse cenário, `TURSO_AUTH_TOKEN` também é obrigatório.
+- Sem a URL do Turso, o Prisma utiliza o banco local definido em `DATABASE_URL`.
 
-- Dados da cliente e WhatsApp.
-- Endereço opcional.
-- Serviço (HAND, FOOT, BOTH).
-- Local (SALON, HOME).
-- Data e hora inicial/final.
-- Status (PENDING, CONFIRMED, CANCELLED, COMPLETED).
-- Forma de pagamento.
-- Preço dos serviços, taxa de deslocamento e total.
-- Descontos de fidelidade e promocionais.
-- Referência à campanha promocional.
-- Vínculo opcional com uma conta de cliente.
+## 🔌 API
 
-### AdminUser
+Principais endpoints implementados:
 
-Armazena as credenciais administrativas e a meta anual.
-
-### Expense
-
-Armazena despesas com valor, categoria, descrição e data de ocorrência.
-
-### PlatformFeature
-
-Controla a ativação de funcionalidades por chave, com estado e data de atualização.
-
-### PlatformEvent
-
-Armazena campanhas e eventos com título, descrição, tipo, percentual de desconto, período de validade e estado de ativação.
-
-**Valores monetários:** os campos de preço e desconto são armazenados como inteiros em centavos. Por exemplo, R$ 30,00 é armazenado como 3000.
-
-## 🔌 API — principais rotas
-
-As rotas abaixo são implementadas como Route Handlers do Next.js.
-
-| Método | Endpoint | Finalidade |
+| Método | Endpoint | Descrição |
 |---|---|---|
-| GET | /api/availability?date=AAAA-MM-DD | Consultar horários livres em uma data |
-| POST | /api/bookings | Criar solicitação de agendamento |
-| POST | /api/auth/register | Cadastrar cliente |
-| POST | /api/auth/login | Autenticar cliente |
-| POST | /api/auth/logout | Encerrar sessão da cliente |
-| GET | /api/auth/me | Consultar sessão da cliente |
-| GET | /api/customer/bookings | Consultar agendamentos e fidelidade da cliente autenticada |
-| POST | /api/customer/claim-bookings | Endpoint de reivindicação; não vincula histórico sem verificação |
-| GET | /api/platform-status | Consultar avisos, campanha e estado público de funcionalidades |
-| GET | /api/admin/me | Verificar sessão administrativa |
-| POST | /api/admin/login | Autenticar administradora |
-| POST | /api/admin/logout | Encerrar sessão administrativa |
-| GET | /api/admin/bookings | Listar agendamentos no painel |
-| PATCH | /api/admin/bookings/:id | Confirmar, recusar ou concluir agendamento |
-| GET / PATCH | /api/admin/dashboard | Consultar indicadores e atualizar meta anual |
-| POST | /api/admin/expenses | Registrar despesa |
-| GET / POST / PATCH | /api/admin/platform-settings | Consultar e gerenciar recursos e eventos |
+| GET | `/api/availability?date=AAAA-MM-DD` | Consulta horários disponíveis |
+| POST | `/api/bookings` | Cria solicitação de agendamento |
+| POST | `/api/auth/register` | Cadastro de cliente |
+| POST | `/api/auth/login` | Login de cliente |
+| POST | `/api/auth/logout` | Logout de cliente |
+| GET | `/api/auth/me` | Consulta sessão da cliente |
+| GET | `/api/customer/bookings` | Histórico e fidelidade da cliente autenticada |
+| POST | `/api/customer/claim-bookings` | Endpoint de reivindicação de histórico, ainda sem vinculação automática |
+| GET | `/api/platform-status` | Estado público de campanhas e funcionalidades |
+| GET | `/api/admin/me` | Verifica sessão administrativa |
+| POST | `/api/admin/login` | Login administrativo |
+| POST | `/api/admin/logout` | Logout administrativo |
+| GET | `/api/admin/bookings` | Lista agendamentos no painel |
+| PATCH | `/api/admin/bookings/:id` | Atualiza status e forma de pagamento |
+| GET / PATCH | `/api/admin/dashboard` | Indicadores financeiros e meta anual |
+| POST | `/api/admin/expenses` | Registra uma despesa |
+| GET / POST / PATCH | `/api/admin/platform-settings` | Gerencia funcionalidades e campanhas |
 
-As rotas administrativas exigem sessão válida. Respostas com dados de sessão e agenda utilizam cabeçalhos para evitar cache indevido.
+As rotas administrativas exigem sessão válida. Endpoints com dados de conta, agenda e painel utilizam respostas sem cache quando necessário.
 
 ## ⚙️ Configuração do ambiente
 
-### Requisitos
+### Pré-requisitos
 
-- **Node.js** compatível com Next.js 16.
-- **npm**.
-- Conta e banco de dados no [Turso](https://turso.tech/) para ambiente hospedado.
-- Credenciais de acesso ao banco e segredos de sessão.
+- Node.js compatível com Next.js 16.
+- npm.
+- Banco Turso e credenciais para o ambiente hospedado.
+- Segredos de sessão e credenciais iniciais da administração.
 
-### 1. Clonar o repositório
+### 1. Clonar e instalar
 
-    git clone https://github.com/DevDonov4n/Nails.git
-    cd Nails
+```bash
+git clone https://github.com/DevDonov4n/Nails.git
+cd Nails
+npm install
+```
 
-### 2. Instalar as dependências
+### 2. Variáveis de ambiente
 
-    npm install
+Crie um arquivo `.env` na raiz, tomando `.env.example` como referência:
 
-### 3. Configurar as variáveis de ambiente
+```env
+# SQLite local, utilizado pelo Prisma CLI e fallback local
+DATABASE_URL="file:./dev.db"
 
-Crie um arquivo .env na raiz do projeto usando .env.example como referência:
+# Turso/libSQL
+TURSO_DATABASE_URL="libsql://SEU-BANCO-SUA-ORGANIZACAO.turso.io"
+TURSO_AUTH_TOKEN="SEU_TOKEN_TURSO"
 
-    # Banco local SQLite usado pelo Prisma CLI e fallback local
-    DATABASE_URL="file:./dev.db"
+# Segredo para assinar sessões administrativas e de clientes
+SESSION_SECRET="GERE_UM_SEGREDO_ALEATORIO_COM_PELO_MENOS_32_CARACTERES"
 
-    # Banco Turso/libSQL
-    TURSO_DATABASE_URL="libsql://SEU-BANCO-SUA-ORGANIZACAO.turso.io"
-    TURSO_AUTH_TOKEN="SEU_TOKEN_TURSO"
+# Credenciais utilizadas na criação/atualização do administrador
+ADMIN_EMAIL="admin@seudominio.com"
+ADMIN_PASSWORD="SENHA_FORTE_COM_PELO_MENOS_12_CARACTERES"
+```
 
-    # Segredo para assinar sessões (mínimo de 32 caracteres)
-    SESSION_SECRET="GERE_UM_SEGREDO_FORTE_COM_PELO_MENOS_32_CARACTERES"
+Gere credenciais próprias. Nunca versione o arquivo `.env`, tokens ou senhas reais. O projeto também mantém `AUTH_SECRET` documentado no exemplo de ambiente por compatibilidade com a configuração de autenticação; confira as variáveis efetivamente utilizadas no código antes de alterar os segredos.
 
-    # Credenciais iniciais da administradora
-    ADMIN_EMAIL="admin@seudominio.com"
-    ADMIN_PASSWORD="UMA_SENHA_FORTE_COM_PELO_MENOS_12_CARACTERES"
+### 3. Preparar o banco Turso
 
-Gere valores próprios para os segredos. Não reutilize os exemplos acima e **nunca envie o arquivo .env para o GitHub**.
+Em um banco novo, as migrações auxiliares devem ser aplicadas na ordem adequada. Antes de executar em uma base existente, confira quais tabelas e colunas já existem e faça backup.
 
-O código de conexão utiliza Turso quando TURSO_DATABASE_URL está configurada. Nesse caso, TURSO_AUTH_TOKEN também é obrigatório. Sem a URL do Turso, o cliente Prisma utiliza o banco local configurado em DATABASE_URL.
+1. Aplicar a estrutura inicial:
 
-### 4. Preparar o banco Turso
+   ```bash
+   node scripts/apply-turso.cjs
+   ```
 
-O schema possui migrações SQL auxiliares para preparar as tabelas e evoluir o banco. Em um banco novo, siga a sequência abaixo e execute cada migração apenas uma vez, verificando antes se as tabelas/colunas já existem:
+   O script aplica `prisma/init-turso.sql`.
 
-1. Inicialize a tabela base de agendamentos:
+2. Criar a estrutura de contas e o vínculo opcional com agendamentos:
 
-       node scripts/apply-turso.cjs
+   ```bash
+   npm run db:migrate:customers
+   ```
 
-   Esse script aplica prisma/init-turso.sql.
+3. Executar `prisma/loyalty-migration.sql` no console SQL do Turso para adicionar os campos e estruturas do programa de fidelidade.
 
-2. Crie a estrutura de contas de clientes e o vínculo opcional com agendamentos:
+4. Executar `prisma/events-features-migration.sql` no console SQL do Turso para criar funcionalidades, campanhas e campos de desconto promocional.
 
-       npm run db:migrate:customers
+5. Gerar o Prisma Client:
 
-3. Execute o conteúdo de prisma/loyalty-migration.sql no console SQL do banco Turso. Essa migração adiciona os campos de fidelidade e calcula recompensas históricas a partir dos atendimentos concluídos vinculados às contas.
+   ```bash
+   npm run db:generate
+   ```
 
-4. Execute o conteúdo de prisma/events-features-migration.sql no console SQL do Turso. Essa migração cria as tabelas de funcionalidades/eventos, adiciona os campos de desconto promocional e registra a campanha inaugural configurada no arquivo.
+6. Criar ou atualizar o usuário administrador:
 
-5. Gere/atualize o Prisma Client:
+   ```bash
+   npm run db:seed:admin
+   ```
 
-       npm run db:generate
+O seed utiliza `ADMIN_EMAIL` e `ADMIN_PASSWORD`. A senha administrativa deve ter pelo menos 12 caracteres.
 
-6. Cadastre ou atualize a conta administrativa:
+> **Atenção:** não execute migrações repetidamente sem verificar o estado do banco. Faça backup antes de alterações e não utilize `prisma db push` em produção sem revisar o impacto.
 
-       npm run db:seed:admin
+### 4. Executar localmente
 
-   O script utiliza ADMIN_EMAIL e ADMIN_PASSWORD do arquivo de ambiente. A senha deve possuir pelo menos 12 caracteres.
-
-> **Atenção:** as migrações SQL são operações de banco e não devem ser executadas repetidamente sem conferir o estado atual. Faça backup antes de aplicar alterações em um banco que já contenha dados. Não rode prisma db push contra o banco de produção sem revisar o impacto.
-
-### 5. Executar em desenvolvimento
-
-    npm run dev
+```bash
+npm run dev
+```
 
 Acesse [http://localhost:3000](http://localhost:3000).
 
-## 📜 Scripts disponíveis
+## 📜 Scripts
 
-| Comando | Descrição |
+| Comando | Finalidade |
 |---|---|
-| npm run dev | Inicia o servidor Next.js em desenvolvimento |
-| npm run build | Gera a compilação de produção |
-| npm run start | Inicia a aplicação compilada |
-| npm run lint | Executa o ESLint |
-| npm run db:generate | Gera o Prisma Client |
-| npm run db:push | Sincroniza o schema Prisma com o banco configurado no Prisma CLI; use com cautela |
-| npm run db:migrate:customers | Aplica a migração auxiliar das contas de clientes no Turso |
-| npm run db:seed:admin | Cria ou atualiza a conta administrativa no Turso |
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Build de produção |
+| `npm run start` | Inicia a aplicação compilada |
+| `npm run lint` | Executa ESLint |
+| `npm run db:generate` | Gera o Prisma Client |
+| `npm run db:push` | Sincroniza o schema com o banco configurado no Prisma CLI; utilizar com cautela |
+| `npm run db:migrate:customers` | Aplica a migração auxiliar de contas no Turso |
+| `npm run db:seed:admin` | Cria ou atualiza o administrador |
 
-Scripts auxiliares adicionais:
+Scripts auxiliares:
 
-- scripts/apply-turso.cjs: aplica o SQL inicial do banco Turso.
-- scripts/seed-demo-bookings.cjs: popula dados de demonstração de agendamentos.
-- scripts/test-prisma-turso.cjs: script de verificação da conexão Prisma/Turso.
+- `scripts/apply-turso.cjs`: aplica o SQL inicial.
+- `scripts/seed-demo-bookings.cjs`: insere agendamentos de demonstração.
+- `scripts/test-prisma-turso.cjs`: verifica a conexão Prisma/Turso.
 
-## 🚀 Build e publicação
+## 🚀 Publicação
 
-Antes de publicar uma nova versão:
+A aplicação está publicada na Vercel. Para preparar uma nova implantação:
 
-1. Configure as variáveis de ambiente no provedor de hospedagem.
-2. Confirme que o banco Turso está acessível pela aplicação.
-3. Aplique as migrações pendentes com backup e na ordem correta.
-4. Execute npm run db:generate.
-5. Execute npm run lint.
-6. Execute npm run build.
-7. Teste login de cliente, login administrativo, consulta de horários, criação de agendamento e atualização de status.
-8. Verifique as configurações de domínio, HTTPS e cookies seguros no ambiente de produção.
+1. Configure as variáveis de ambiente no projeto da Vercel.
+2. Garanta que `TURSO_DATABASE_URL` e `TURSO_AUTH_TOKEN` estejam corretas.
+3. Aplique migrações pendentes no banco com backup e na ordem correta.
+4. Execute `npm run db:generate`.
+5. Valide lint e build.
+6. Teste login de cliente e administradora, disponibilidade, criação e atualização de agendamentos.
+7. Confira domínio, HTTPS e cookies seguros em produção.
 
-O projeto é uma aplicação Next.js e deve ser publicado em uma plataforma que ofereça suporte ao runtime necessário para as rotas de servidor e ao acesso externo ao Turso/libSQL. Configure o comando de build como npm run build e o comando de inicialização conforme o provedor escolhido.
+O deploy deve utilizar o comando `npm run build`. Não inclua segredos em variáveis públicas ou no código-fonte.
 
-## 🔐 Segurança e boas práticas
+## 🔐 Segurança
 
-- Não versione .env, tokens, senhas ou credenciais reais.
-- Utilize SESSION_SECRET aleatório com no mínimo 32 caracteres.
-- Utilize senha administrativa forte, com pelo menos 12 caracteres.
-- Mantenha HTTPS em produção.
-- Preserve cookies de sessão como HTTP-only e secure em produção.
-- Não confie em valores monetários, descontos, horários ou status calculados somente no frontend.
-- Mantenha validações de disponibilidade e conflitos no servidor.
-- Não associe agendamentos históricos a contas apenas por telefone sem validar a titularidade.
-- Faça backup do banco antes de executar migrações ou operações destrutivas.
-- Restrinja o acesso às rotas administrativas por sessão.
+- Não versione arquivos de ambiente, tokens ou senhas.
+- Utilize `SESSION_SECRET` aleatório, com no mínimo 32 caracteres.
+- Utilize senha administrativa forte.
+- Mantenha HTTPS em produção e cookies de sessão HTTP-only.
+- Proteja endpoints administrativos com autenticação no servidor.
+- Não confie em preços, descontos, horários ou status enviados pelo navegador.
+- Valide conflitos de agenda no backend.
+- Não associe histórico de clientes sem verificar a titularidade.
+- Faça backup antes de migrações e operações destrutivas.
 
-## 🧪 Checklist de validação funcional
+## 🧪 Checklist de validação
 
-Após configurar o ambiente, valide os fluxos principais:
-
-- [ ] A página inicial carrega em desktop e mobile.
-- [ ] As animações e sequências visuais funcionam durante a rolagem.
-- [ ] Os serviços e valores exibidos correspondem aos valores do backend.
-- [ ] A consulta de horários retorna apenas horários disponíveis.
-- [ ] Datas inválidas, horários passados e horários fora do expediente são recusados.
-- [ ] O backend impede sobreposição entre agendamentos ativos.
-- [ ] Uma solicitação nova é registrada como pendente.
-- [ ] A administradora consegue entrar no painel Diva.
-- [ ] A administradora consegue confirmar ou recusar solicitações pendentes.
-- [ ] A conclusão exige uma forma de pagamento.
-- [ ] Despesas e meta anual podem ser atualizadas.
-- [ ] A cliente consegue criar conta, entrar e consultar seus próprios agendamentos.
-- [ ] O progresso e as recompensas de fidelidade são calculados corretamente.
-- [ ] Descontos promocionais são calculados e registrados no backend.
-- [ ] Funcionalidades e campanhas podem ser gerenciadas no painel.
-- [ ] O recurso Indique e Ganhe permanece identificado como em preparação.
+- [ ] Página inicial responsiva e navegação funcionando.
+- [ ] Serviços e preços apresentados corretamente.
+- [ ] Consulta de horários respeita expediente e reservas existentes.
+- [ ] Datas inválidas e horários passados são recusados.
+- [ ] O backend impede sobreposição de agendamentos.
+- [ ] Novas solicitações são registradas como pendentes.
+- [ ] Cadastro, login, logout e sessão de cliente funcionam.
+- [ ] A cliente visualiza apenas os próprios agendamentos.
+- [ ] O painel Diva exige autenticação administrativa.
+- [ ] A administradora consegue confirmar, recusar e concluir atendimentos.
+- [ ] A conclusão exige forma de pagamento.
+- [ ] Despesas exigem valor, categoria e justificativa válida.
+- [ ] Indicadores financeiros e meta anual são atualizados corretamente.
+- [ ] Recompensas são liberadas a cada cinco atendimentos concluídos elegíveis.
+- [ ] Descontos promocionais e de fidelidade são calculados no servidor.
+- [ ] Eventos podem ser criados, editados, pausados e reativados.
+- [ ] Indique e Ganhe permanece identificado como recurso em preparação.
 
 ## 🛣️ Próximas evoluções
 
-Ideias e pontos de evolução coerentes com a estrutura atual:
-
-- Implementar verificação de WhatsApp para vincular com segurança agendamentos antigos a contas.
-- Desenvolver integralmente o programa Indique e Ganhe.
-- Ampliar a cobertura de testes automatizados para regras de agenda, descontos e fidelidade.
-- Evoluir o controle de permissões e auditoria das operações administrativas.
-- Consolidar o fluxo de migrações em um processo versionado e automatizado.
-- Aprimorar relatórios e indicadores para acompanhamento do negócio.
+- Implementar verificação segura de WhatsApp para reivindicação de agendamentos antigos.
+- Finalizar o programa Indique e Ganhe.
+- Ampliar a cobertura de testes automatizados para agenda, descontos, fidelidade e financeiro.
+- Evoluir permissões e auditoria das operações administrativas.
+- Consolidar o processo de migrações do banco.
+- Aprimorar relatórios e indicadores de gestão.
 
 ## 🤝 Contribuição
 
-Contribuições, sugestões e relatos de problemas são bem-vindos.
-
-1. Faça um fork do projeto.
+1. Faça um fork do repositório.
 2. Crie uma branch para sua alteração:
 
-       git switch -c feature/minha-melhoria
+   ```bash
+   git switch -c feature/minha-melhoria
+   ```
 
-3. Faça commits objetivos e mantenha o escopo da alteração organizado.
+3. Mantenha os commits objetivos e focados.
 4. Execute lint e build antes de abrir um Pull Request.
-5. Descreva o problema, a solução e os passos para testar.
+5. Descreva o contexto, a solução e os passos para validação.
 
-Para reportar problemas, utilize a área de [Issues do GitHub](https://github.com/DevDonov4n/Nails/issues).
+Sugestões e problemas podem ser registrados nas [Issues do GitHub](https://github.com/DevDonov4n/Nails/issues).
 
 ## 👨‍💻 Desenvolvimento
 
 Projeto desenvolvido por **Donovan Bueno** para a operação digital da Nails by Samara.
 
 - GitHub: [@DevDonov4n](https://github.com/DevDonov4n)
-- Projeto: [Nails by Samara](https://github.com/DevDonov4n/Nails)
+- Repositório: [DevDonov4n/Nails](https://github.com/DevDonov4n/Nails)
 
 ---
 
